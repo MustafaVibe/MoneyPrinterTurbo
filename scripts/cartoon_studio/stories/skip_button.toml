@@ -9,7 +9,7 @@ style = """Hand-drawn satirical cartoon illustration, thin scratchy black ink ou
 otto = "Otto, a short pudgy cartoon man with a balding egg-shaped head, one small tuft of ginger hair on top, big round pink bulbous nose, thick ginger moustache, round wire glasses over bulging white eyes with tiny pupils, mustard-yellow knitted cardigan over a white shirt"
 old = "Otto as a frail ancient old man, bald egg-shaped head with age spots, big round pink bulbous nose, long thin white beard and white moustache, round wire glasses over tired bulging white eyes, a worn-out mustard-yellow knitted cardigan full of holes hanging on his skinny body"
 son = "a young man with a ginger tuft of hair, big round pink nose, round wire glasses over bulging white eyes, black coat, mustard-yellow knitted sleeves"
-box = "a small dark-grey riveted metal box with one shiny domed red push button on top and two white arrow chevrons >> painted on its front"
+box = "a small dark-grey riveted metal box with one shiny red ball button on a short spring on top and two white arrow chevrons >> painted on its front"
 
 # --- hook -------------------------------------------------------------------
 [[keyframes]]
@@ -54,8 +54,8 @@ prompt = "Side view of a kitchen table under a hanging lamp. On the right a tall
 id = "dinner_after"
 refs = ["dinner"]
 ref_scale = 0.75
-seed = 42
-prompt = "The same kitchen table and lamp, blue night light. The chair on the right is empty, the wife is gone, only a pale rectangle on the wall. On the left the same man happily eats his soup alone, smiling with closed eyes, {box} next to his plate."
+seed = 44
+prompt = "The same kitchen table and lamp in calm blue night light. The angry wife is gone, her chair on the right is empty. On the left the same man with the ginger moustache smiles blissfully with closed eyes, blushing cheeks, and lifts a spoon of soup from his plate to his mouth. {box} stands next to his plate."
 
 [[keyframes]]
 id = "baby"
@@ -66,14 +66,14 @@ prompt = "Dark bedroom at night. A baby with a ginger tuft of hair screams with 
 [[keyframes]]
 id = "boy"
 refs = ["desk"]
-seed = 52
-prompt = "Living room. A small smiling boy with a ginger tuft of hair, round glasses and a big nose holds up a football with both hands, hoping to play. The same man sits in an armchair, bored, looking away from the boy, one finger already on the red button of {box} on the armrest."
+seed = 55
+prompt = "Living room. On the left a small smiling boy with a ginger tuft of hair, round glasses and a big nose looks up hopefully and holds a round black-and-white football in front of his belly, his whole face visible. On the right the same man with the ginger moustache sits in an armchair, bored, looking away from the boy, one finger already on the red button of {box} on the armrest."
 
 [[keyframes]]
 id = "leaving"
 refs = ["desk"]
-seed = 53
-prompt = "View along a dark hallway to an open front door with bright light. In the doorway stands {son}, carrying a suitcase, looking back sadly. In the foreground on the left, seen from the side, the same man in the mustard-yellow cardigan with greying hair, mouth open in shock, holding {box}."
+seed = 56
+prompt = "View along a dark hallway to an open front door with bright light. In the doorway stands {son}, carrying a suitcase, looking back sadly. In the foreground on the left, seen from the side, the same man twenty years later: bald egg-shaped head with one grey hair tuft on top, thick bushy grey moustache, big round pink nose, round glasses, mustard-yellow cardigan, mouth open in shock, holding {box}."
 
 [[keyframes]]
 id = "football"
@@ -86,7 +86,7 @@ prompt = "The same man with greying hair sits all alone in an armchair in a dim 
 id = "press_day"
 refs = ["desk"]
 seed = 61
-prompt = "Side profile view facing left. The same man stands bent over a grey wooden table and presses the red button of {box} with his outstretched index finger, tense obsessed face. Empty room, a bright window light shape on the wall."
+prompt = "Side view. On the right the same man with the ginger moustache leans over a grey table, tense obsessed face, mouth open. On the left on the table stands {box}. His arm reaches over the box and his index finger points straight down and pushes on top of the red ball button from above. Empty room, a bright window light shape on the wall."
 
 [[keyframes]]
 id = "press_day_up"
