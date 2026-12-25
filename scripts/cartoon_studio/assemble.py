@@ -256,18 +256,41 @@ def _skip_in(image: np.ndarray, clock: float) -> np.ndarray:
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+def _bold_font(path: Path, size: int) -> ImageFont.FreeTypeFont:
+    """Load the hook font; variable fonts open in their lightest cut otherwise."""
+    font = ImageFont.truetype(str(path), size)
+    try:
+        axes = font.get_variation_axes()
+    except OSError:  # a static font has no axes and already is what it is
+        return font
+    names = [
+        axis["name"].decode() if isinstance(axis["name"], bytes) else axis["name"]
+        for axis in axes
+    ]
+    font.set_variation_by_axes(
+        [
+            min(700, axis["maximum"]) if name == "Weight" else axis["default"]
+            for name, axis in zip(names, axes)
+        ]
+    )
+    return font
+
+
+def _balanced_lines(text: str, width_of, limit: float) -> list[str]:
+    """One line if it fits, else the two-line break with the shortest long line."""
+    if width_of(text) <= limit:
+        return [text]
+    words = text.split()
+    breaks = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    return list(min(breaks, key=lambda pair: max(map(width_of, pair))))
+
+
 def draw_hook(text: str, font_path: Path) -> np.ndarray:
     """Black text on white line boxes, the look of TikTok's own caption tool."""
     canvas = Image.new("RGB", CANVAS, "black")
     draw = ImageDraw.Draw(canvas)
-    font = ImageFont.truetype(str(font_path), 66)
-    words, lines = text.split(), [""]
-    for word in words:
-        candidate = f"{lines[-1]} {word}".strip()
-        if draw.textlength(candidate, font=font) > 820:
-            lines.append(word)
-        else:
-            lines[-1] = candidate
+    font = _bold_font(font_path, 66)
+    lines = _balanced_lines(text, lambda line: draw.textlength(line, font=font), 820)
     line_height, pad = 92, 30
     top = HOOK_CENTER - line_height * len(lines) // 2
     for index, line in enumerate(lines):
@@ -348,7 +371,7 @@ def main() -> None:
     mix(board, audio)
     subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(audio),
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "copy",
+         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.63:level=false", "-ar", "48000", "-c:v", "copy",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(output)],
         check=True,
     )  # fmt: skip
