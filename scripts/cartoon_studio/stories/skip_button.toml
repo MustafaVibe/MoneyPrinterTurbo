@@ -1,0 +1,765 @@
+# Otto finds a button that skips every unpleasant moment. It works. That is the problem.
+# The last shot ends on the pose the first shot starts with, so the video loops.
+slug = "skip_button"
+hook = "He can skip every bad day… But…"
+size = [832, 912]
+style = """Hand-drawn satirical cartoon illustration, thin scratchy black ink outlines with fine hatching, muted watercolor wash on grainy paper, desaturated grey-green tones, soft diagonal light, dark European graphic novel mood. No text, no letters, no speech bubbles."""
+
+[cast]
+otto = "Otto, a short pudgy cartoon man with a balding egg-shaped head, one small tuft of ginger hair on top, big round pink bulbous nose, thick ginger moustache, round wire glasses over bulging white eyes with tiny pupils, mustard-yellow knitted cardigan over a white shirt"
+old = "Otto as a frail ancient old man, bald egg-shaped head with age spots, big round pink bulbous nose, long thin white beard and white moustache, round wire glasses over tired bulging white eyes, a worn-out mustard-yellow knitted cardigan full of holes hanging on his skinny body"
+son = "a young man with a ginger tuft of hair, big round pink nose, round wire glasses over bulging white eyes, black coat, mustard-yellow knitted sleeves"
+box = "a small dark-grey riveted metal box with one shiny domed red push button on top and two white arrow chevrons >> painted on its front"
+
+# --- hook -------------------------------------------------------------------
+# The model cannot draw the fast-forward sign reliably: retouch press_box.png by
+# hand (two white triangles on the front), then render the rest.
+[[keyframes]]
+id = "press_box"
+seed = 11
+prompt = "Extreme close-up of {box}. A pudgy human hand with a mustard-yellow knitted sleeve cuff comes from above, the tip of the index finger almost touches the plain red dome."
+
+[[keyframes]]
+id = "press"
+refs = ["press_box"]
+ref_scale = 1.0
+seed = 12
+prompt = "Exactly the same picture: same hand, same mustard-yellow knitted cuff, same red button, same dark metal box with the two white triangles on the front. The white paper background is completely painted over: the box now stands on a dark worn wooden desk in front of a dark grey-green wall with a soft diagonal light beam, painted edge to edge."
+
+[[keyframes]]
+id = "desk"
+seed = 21
+prompt = "Medium view of {otto}, sitting miserable and exhausted behind a grey office desk between two huge leaning towers of paper, chin resting on one hand. In front of him on the desk stands {box}. A round clock hangs on the bare wall."
+
+[[keyframes]]
+id = "desk_after"
+refs = ["desk"]
+ref_scale = 0.75
+seed = 22
+prompt = "The same man at the same desk with the same metal box. All paper towers are gone, the desk is completely empty. Warm orange sunset light on the wall. He raises both arms in the air and laughs with a huge open-mouthed delighted smile."
+
+# --- the button is great ----------------------------------------------------
+[[keyframes]]
+id = "dentist"
+refs = ["desk"]
+seed = 31
+prompt = "The same man lies terrified in a dentist chair, mouth wide open, eyes bulging, sweat drops. A sinister dentist with a white mask and rubber gloves holds a huge screaming drill right in front of his face. The man clutches {box} on his belly. Green tiled wall."
+
+[[keyframes]]
+id = "sofa"
+refs = ["desk"]
+seed = 32
+prompt = "The same man lies blissfully on an old green sofa at home, feet up in slippers, showing a wide grin with sparkling white teeth, {box} resting on his belly. Warm lamp light."
+
+[[keyframes]]
+id = "dinner"
+refs = ["desk"]
+seed = 41
+prompt = "Side view of a kitchen table under a hanging lamp. On the right a tall thin angry wife with a high dark beehive hairdo and a dark blue dress leans over the table and yells with a huge open mouth. On the left the same man with the mustard-yellow cardigan ducks away behind his soup plate, holding {box} in his lap."
+
+[[keyframes]]
+id = "dinner_after"
+refs = ["dinner"]
+ref_scale = 0.75
+seed = 42
+prompt = "The same kitchen table and lamp, blue night light. The chair on the right is empty, the wife is gone, only a pale rectangle on the wall. On the left the same man happily eats his soup alone, smiling with closed eyes, {box} next to his plate."
+
+[[keyframes]]
+id = "baby"
+refs = ["desk"]
+seed = 51
+prompt = "Dark bedroom at night. A baby with a ginger tuft of hair screams with an enormous open mouth in a wooden crib. The same man stands beside the crib in his mustard-yellow cardigan, exhausted, heavy dark bags under his eyes, holding {box} in one hand."
+
+[[keyframes]]
+id = "boy"
+refs = ["desk"]
+seed = 52
+prompt = "Living room. A small smiling boy with a ginger tuft of hair, round glasses and a big nose holds up a football with both hands, hoping to play. The same man sits in an armchair, bored, looking away from the boy, one finger already on the red button of {box} on the armrest."
+
+[[keyframes]]
+id = "leaving"
+refs = ["desk"]
+seed = 53
+prompt = "View along a dark hallway to an open front door with bright light. In the doorway stands {son}, carrying a suitcase, looking back sadly. In the foreground on the left, seen from the side, the same man in the mustard-yellow cardigan with greying hair, mouth open in shock, holding {box}."
+
+[[keyframes]]
+id = "football"
+refs = ["desk"]
+seed = 54
+prompt = "The same man with greying hair sits all alone in an armchair in a dim empty living room, sadly looking down at an old deflated football in one hand, tears in his eyes. The other hand reaches for the red button of {box} on the armrest."
+
+# --- compulsion: one fixed camera, only time moves ---------------------------
+[[keyframes]]
+id = "press_day"
+refs = ["desk"]
+seed = 61
+prompt = "Side profile view facing left. The same man stands bent over a grey wooden table and presses the red button of {box} with his outstretched index finger, tense obsessed face. Empty room, a bright window light shape on the wall."
+
+[[keyframes]]
+id = "press_day_up"
+refs = ["press_day"]
+ref_scale = 0.75
+seed = 161
+prompt = "Exactly the same picture, same man, same room, same table, same metal box. Only the pressing arm changes: his hand is lifted high above the red button, index finger pointing down, his mouth is open."
+
+[[keyframes]]
+id = "press_grey"
+refs = ["press_day"]
+ref_scale = 0.75
+seed = 62
+prompt = "Same composition and same pose, same table, same metal box with red button. Now it is night, dark blue room with moonlight. The man is ten years older: grey hair tuft, bushy grey moustache, stubble, dark bags under the eyes."
+
+[[keyframes]]
+id = "press_grey_up"
+refs = ["press_grey"]
+ref_scale = 0.75
+seed = 162
+prompt = "Exactly the same picture, same man, same room, same table, same metal box. Only the pressing arm changes: his hand is lifted high above the red button, index finger pointing down, his mouth is open."
+
+[[keyframes]]
+id = "press_white"
+refs = ["press_day"]
+ref_scale = 0.75
+seed = 63
+prompt = "Same composition and same pose, same table, same metal box with red button. The man is thirty years older: bald, long white beard hanging down on the table, wrinkled skin, thinner, hunched back, his mustard-yellow cardigan is torn. Dust and a few cobwebs."
+
+[[keyframes]]
+id = "press_white_up"
+refs = ["press_white"]
+ref_scale = 0.75
+seed = 163
+prompt = "Exactly the same picture, same man, same room, same table, same metal box. Only the pressing arm changes: his hand is lifted high above the red button, index finger pointing down, his mouth is open."
+
+[[keyframes]]
+id = "press_ancient"
+refs = ["press_white"]
+ref_scale = 0.75
+seed = 64
+prompt = "Same composition and same pose, same table, same metal box with red button. Now it is night, dark blue room. The man is extremely old, skeletal thin, sunken cheeks, very long white beard down to the floor, crooked bony arm, the whole room and his back covered with thick cobwebs and dust."
+
+[[keyframes]]
+id = "press_ancient_up"
+refs = ["press_ancient"]
+ref_scale = 0.75
+seed = 164
+prompt = "Exactly the same picture, same man, same room, same table, same metal box. Only the pressing arm changes: his hand is lifted high above the red button, index finger pointing down, his mouth is open."
+
+[[keyframes]]
+id = "clock"
+seed = 65
+prompt = "Close-up of a round wall clock on a cracked grey-green wall, the clock face melts and bends, hands blurred from spinning much too fast, pages of a calendar fly past in the air."
+
+[[keyframes]]
+id = "phone"
+seed = 66
+prompt = "Close-up of an old black rotary telephone ringing and jumping on a small table, covered in thick dust and cobwebs, next to it a framed portrait of a boy with a ginger tuft of hair and round glasses. Dark blue evening light."
+
+# --- realisation ------------------------------------------------------------
+[[keyframes]]
+id = "eyes"
+refs = ["press_white"]
+seed = 71
+prompt = "Extreme close-up of the face of the same old man, frontal, only the big round pink nose, white eyebrows and two huge bulging watery eyes behind dusty round glasses. A small red button is reflected in each lens. Deep wrinkles, frightened look."
+
+[[keyframes]]
+id = "empty_room"
+refs = ["press_white"]
+seed = 72
+prompt = "Very wide shot of a huge empty dusty room full of cobwebs, tiny in the middle sits the same old man with the long white beard alone at a table with a birthday cake with far too many burning candles and wears a small party hat. Three empty chairs around the table."
+
+[[keyframes]]
+id = "search"
+refs = ["press_white"]
+seed = 73
+prompt = "Medium close-up of the same old man in panic, eyes wide open, sweat flying, he holds the dark metal box with the red button upside down in both bony hands and desperately searches its underside for another button. The underside is blank metal."
+
+# --- the bill ---------------------------------------------------------------
+[[keyframes]]
+id = "hospital"
+refs = ["press_white"]
+seed = 81
+prompt = "Hospital room, pale green tiles. The same old man with the long white beard lies in a hospital bed connected to tubes and a heart monitor, {box} stands on his blanket. On the visitor chair beside the bed sits the Grim Reaper in a black hooded robe with a scythe, politely waiting, hands folded."
+
+[[keyframes]]
+id = "reaper"
+refs = ["press"]
+ref_scale = 0.75
+seed = 82
+prompt = "Extreme close-up of the same dark metal box with the red button on a white hospital blanket. The bony skeleton hand of the Grim Reaper with a wide black sleeve comes from above, the tip of the bone finger almost touches the red dome."
+
+[[keyframes]]
+id = "grave"
+seed = 83
+prompt = "Rainy cemetery, dark grey sky, bare trees. {son}, stands with a black umbrella in front of a simple gravestone. On top of the gravestone stands {box}, the red button glows."
+
+[[keyframes]]
+id = "tempted"
+refs = ["grave"]
+seed = 84
+prompt = "Close-up of the same young man with the ginger tuft of hair, round glasses and big pink nose under his black umbrella in the rain. He leans forward and stares with huge curious eyes at the red button of {box} in the foreground, red light on his face."
+
+# --- shots ------------------------------------------------------------------
+[[shots]]
+id = "s01_hook"
+keyframe = "press"
+seconds = 1.5
+speed = 0.8
+motion = "The finger pushes the red dome button all the way down, the button sinks into the box, then it springs back up and the finger lifts off."
+
+[[shots]]
+id = "s02_desk"
+keyframe = "desk"
+seconds = 3.0
+speed = 0.55
+seed = 1
+motion = "The man sighs, his eyes wander, his shoulders sink, then he turns his head and looks down at the red button on the box and his eyebrows rise with curiosity."
+
+[[shots]]
+id = "s03_press"
+keyframe = "press"
+clip = "s01_hook"
+seconds = 0.8
+speed = 1.1
+
+[[shots]]
+id = "s04_desk_after"
+keyframe = "desk_after"
+seconds = 2.3
+speed = 0.6
+skip = true
+motion = "The man cheers and laughs, waving both raised arms happily, his moustache bounces."
+
+[[shots]]
+id = "s05_dentist"
+keyframe = "dentist"
+seconds = 2.5
+speed = 0.6
+motion = "The dentist pushes the spinning drill closer to the open mouth, the patient trembles in panic, his eyes dart around, his feet kick."
+
+[[shots]]
+id = "s06_sofa"
+keyframe = "sofa"
+seconds = 2.0
+speed = 0.55
+skip = true
+motion = "The man on the sofa grins with sparkling teeth, wiggles his feet in the slippers and pats the metal box tenderly."
+
+[[shots]]
+id = "s07_dinner"
+keyframe = "dinner"
+seconds = 2.7
+speed = 0.6
+motion = "The angry wife yells furiously, her mouth opens and closes, she waves her arm, the hanging lamp swings, the man ducks lower."
+
+[[shots]]
+id = "s08_dinner_after"
+keyframe = "dinner_after"
+seconds = 2.3
+speed = 0.5
+skip = true
+motion = "The man slurps a spoon of soup and smiles, the hanging lamp swings slowly, the chair on the other side stays empty."
+
+[[shots]]
+id = "s09_baby"
+keyframe = "baby"
+seconds = 2.4
+speed = 0.6
+motion = "The baby screams and shakes the crib, the tired man flinches and presses the red button on the box."
+
+[[shots]]
+id = "s10_boy"
+keyframe = "boy"
+seconds = 2.7
+speed = 0.55
+skip = true
+motion = "The smiling boy lifts the football up and down hopefully, the bored man looks away and his finger presses the red button."
+
+[[shots]]
+id = "s11_leaving"
+keyframe = "leaving"
+seconds = 3.2
+speed = 0.5
+skip = true
+motion = "The young man in the doorway slowly turns away and walks out into the light with his suitcase, the older man in front lowers the box, his mouth trembles."
+
+[[shots]]
+id = "s12_football"
+keyframe = "football"
+seconds = 2.8
+speed = 0.55
+motion = "The lonely man looks at the football, a tear runs down his cheek, he squeezes his eyes shut and presses the red button on the box."
+
+[[shots]]
+id = "s13_day"
+keyframe = "press_day"
+poses = ["press_day_up", "press_day"]
+pose_fps = 7
+seconds = 1.8
+skip = true
+daylight = 1.1
+shake = 0.3
+
+[[shots]]
+id = "s14_grey"
+keyframe = "press_grey"
+poses = ["press_grey_up", "press_grey"]
+pose_fps = 9
+seconds = 1.5
+shake = 0.4
+
+[[shots]]
+id = "s15_clock"
+keyframe = "clock"
+seconds = 1.3
+zoom = [1.0, 1.25]
+shake = 0.6
+
+[[shots]]
+id = "s16_white"
+keyframe = "press_white"
+poses = ["press_white_up", "press_white"]
+pose_fps = 11
+seconds = 1.5
+daylight = 2.0
+shake = 0.5
+
+[[shots]]
+id = "s17_phone"
+keyframe = "phone"
+seconds = 2.0
+zoom = [1.0, 1.08]
+shake = 0.5
+overlay = "dust"
+
+[[shots]]
+id = "s18_ancient"
+keyframe = "press_ancient"
+poses = ["press_ancient_up", "press_ancient"]
+pose_fps = 13
+seconds = 1.9
+zoom = [1.0, 1.12]
+focus = [0.4, 0.45]
+shake = 0.8
+overlay = "dust"
+
+[[shots]]
+id = "s19_eyes"
+keyframe = "eyes"
+seconds = 2.8
+speed = 0.5
+motion = "The huge eyes blink slowly, the pupils shrink and move left and right in fear, a tear runs down."
+
+[[shots]]
+id = "s20_room"
+keyframe = "empty_room"
+seconds = 3.4
+zoom = [1.12, 1.0]
+focus = [0.5, 0.6]
+overlay = "dust"
+
+[[shots]]
+id = "s21_search"
+keyframe = "search"
+seconds = 3.0
+speed = 0.6
+shake = 0.3
+motion = "The panicking old man shakes the metal box and turns it around in his hands, searching, sweat drops fly, his beard swings."
+
+[[shots]]
+id = "s22_hospital"
+keyframe = "hospital"
+seconds = 3.8
+speed = 0.5
+motion = "The chest of the old man rises weakly, the line on the heart monitor moves, the Grim Reaper calmly turns his head to the metal box and taps with one bony finger."
+
+[[shots]]
+id = "s23_reaper"
+keyframe = "reaper"
+seconds = 2.0
+speed = 0.5
+motion = "The skeleton finger slowly pushes the red dome button all the way down."
+
+[[shots]]
+id = "s24_grave"
+keyframe = "grave"
+seconds = 3.6
+skip = true
+zoom = [1.0, 1.1]
+focus = [0.5, 0.55]
+overlay = "rain"
+
+[[shots]]
+id = "s25_tempted"
+keyframe = "tempted"
+seconds = 3.0
+speed = 0.5
+overlay = "rain"
+motion = "The young man leans closer to the red button, his eyes grow bigger, he slowly stretches out his hand, rain falls."
+
+[[shots]]
+id = "s26_loop"
+keyframe = "press"
+clip = "s01_hook"
+reverse = true
+seconds = 1.4
+speed = 0.5
+
+# --- sound ------------------------------------------------------------------
+# fsd/<id> = FSD50K / Freesound recording, CC0 only. Gains are dB on levelled clips.
+[[sounds]]
+file = "synth/drone"
+at = 0.0
+seconds = 61.2
+gain = -17
+fade_in = 0.4
+fade_out = 0.6
+
+[[sounds]]
+file = "synth/press"
+shot = "s01_hook"
+at = 0.55
+gain = 5
+reverb = 0.25
+
+[[sounds]]
+file = "fsd/414469" # old wall clock
+shot = "s02_desk"
+seconds = 3.0
+gain = -6
+reverb = 0.2
+
+[[sounds]]
+file = "fsd/399642" # sigh
+shot = "s02_desk"
+at = 0.5
+seconds = 1.4
+gain = -3
+rate = 0.92
+
+[[sounds]]
+file = "synth/press"
+shot = "s03_press"
+at = 0.35
+gain = 5
+reverb = 0.25
+
+[[sounds]]
+file = "synth/skip"
+shot = "s04_desk_after"
+at = -0.28
+gain = 0
+
+[[sounds]]
+file = "synth/waltz?bpm=156"
+shot = "s04_desk_after"
+at = 0.1
+seconds = 16.8
+gain = -9
+reverb = 0.25
+fade_out = 0.1
+
+[[sounds]]
+file = "fsd/148915" # laughing man
+shot = "s04_desk_after"
+at = 0.25
+seconds = 2.0
+gain = -1
+rate = 1.08
+fade_out = 0.25
+
+[[sounds]]
+file = "synth/drill"
+shot = "s05_dentist"
+seconds = 2.35
+gain = -6
+fade_out = 0.05
+
+[[sounds]]
+file = "fsd/318077" # whimper
+shot = "s05_dentist"
+at = 0.5
+gain = -2
+
+[[sounds]]
+file = "fsd/344415" # gasp
+shot = "s05_dentist"
+at = 1.45
+gain = -2
+
+[[sounds]]
+file = "synth/press"
+shot = "s05_dentist"
+at = 2.2
+gain = 4
+
+[[sounds]]
+file = "synth/skip"
+shot = "s06_sofa"
+at = -0.28
+
+[[sounds]]
+file = "synth/sparkle"
+shot = "s06_sofa"
+at = 0.45
+gain = -6
+reverb = 0.4
+
+[[sounds]]
+file = "fsd/191898" # hearty chuckle
+shot = "s06_sofa"
+at = 0.5
+seconds = 1.4
+gain = -6
+fade_out = 0.3
+
+[[sounds]]
+file = "fsd/219666" # shouting
+shot = "s07_dinner"
+seconds = 2.45
+gain = -1
+rate = 0.9
+fade_out = 0.05
+
+[[sounds]]
+file = "fsd/371023" # squeaking lamp
+shot = "s07_dinner"
+at = 0.7
+seconds = 1.6
+gain = -10
+rate = 1.2
+
+[[sounds]]
+file = "synth/press"
+shot = "s07_dinner"
+at = 2.4
+gain = 4
+
+[[sounds]]
+file = "synth/skip"
+shot = "s08_dinner_after"
+at = -0.28
+
+[[sounds]]
+file = "fsd/320139" # sip and swallow
+shot = "s08_dinner_after"
+at = 0.6
+seconds = 1.6
+gain = -2
+
+[[sounds]]
+file = "fsd/391181" # crying baby
+shot = "s09_baby"
+at = -0.05
+seconds = 2.3
+gain = -1
+fade_out = 0.05
+
+[[sounds]]
+file = "synth/press"
+shot = "s09_baby"
+at = 2.1
+gain = 4
+
+[[sounds]]
+file = "synth/skip"
+shot = "s10_boy"
+at = -0.28
+
+[[sounds]]
+file = "fsd/434108" # laughing boy
+shot = "s10_boy"
+at = 0.4
+seconds = 1.9
+gain = -5
+fade_out = 0.2
+
+[[sounds]]
+file = "synth/press"
+shot = "s10_boy"
+at = 2.4
+gain = 4
+
+[[sounds]]
+file = "synth/skip"
+shot = "s11_leaving"
+at = -0.28
+
+[[sounds]]
+file = "fsd/388504" # footsteps on wood
+shot = "s11_leaving"
+at = 0.5
+seconds = 2.3
+gain = -5
+reverb = 0.5
+fade_out = 0.3
+
+[[sounds]]
+file = "fsd/413274" # door slam
+shot = "s11_leaving"
+at = 2.75
+gain = 2
+reverb = 0.7
+
+[[sounds]]
+file = "fsd/434549" # shaky breath
+shot = "s12_football"
+at = 0.3
+seconds = 2.0
+gain = -5
+reverb = 0.2
+
+[[sounds]]
+file = "synth/press"
+shot = "s12_football"
+at = 2.45
+gain = 6
+reverb = 0.4
+
+[[sounds]]
+file = "synth/skip"
+shot = "s13_day"
+at = -0.28
+
+[[sounds]]
+file = "synth/waltz?bpm=170&bpm_end=520"
+shot = "s13_day"
+seconds = 9.95
+gain = -7
+reverb = 0.15
+fade_out = 0.02
+
+[[sounds]]
+file = "synth/riser"
+shot = "s13_day"
+at = 2.0
+seconds = 7.95
+gain = 0
+fade_out = 0.02
+
+[[sounds]]
+file = "fsd/416619" # fast clock
+shot = "s15_clock"
+seconds = 1.3
+gain = 0
+rate = 1.8
+
+[[sounds]]
+file = "fsd/269380" # rotary phone
+shot = "s17_phone"
+seconds = 1.95
+gain = 1
+reverb = 0.35
+
+[[sounds]]
+file = "synth/tinnitus"
+shot = "s19_eyes"
+seconds = 2.8
+gain = -9
+
+[[sounds]]
+file = "synth/heartbeat"
+shot = "s19_eyes"
+at = 0.3
+seconds = 5.8
+gain = 3
+fade_out = 0.6
+
+[[sounds]]
+file = "fsd/327771" # howling wind
+shot = "s20_room"
+at = -0.3
+start = 9.0
+seconds = 4.0
+gain = -6
+fade_in = 0.8
+fade_out = 0.6
+
+[[sounds]]
+file = "fsd/406648" # breath over the candles
+shot = "s20_room"
+at = 2.0
+gain = -8
+reverb = 0.6
+
+[[sounds]]
+file = "fsd/421154" # rattling metal
+shot = "s21_search"
+seconds = 2.95
+gain = -3
+rate = 0.7
+
+[[sounds]]
+file = "fsd/434548" # panicked breathing
+shot = "s21_search"
+seconds = 2.9
+gain = -3
+
+[[sounds]]
+file = "synth/monitor?bpm=52"
+shot = "s22_hospital"
+seconds = 5.1
+gain = -8
+reverb = 0.25
+
+[[sounds]]
+file = "fsd/395423" # cracking bones
+shot = "s22_hospital"
+at = 2.3
+gain = -3
+reverb = 0.3
+
+[[sounds]]
+file = "synth/press"
+shot = "s23_reaper"
+at = 1.35
+gain = 7
+reverb = 0.6
+
+[[sounds]]
+file = "synth/boom"
+shot = "s23_reaper"
+at = 1.37
+seconds = 2.4
+gain = 6
+reverb = 0.4
+
+[[sounds]]
+file = "synth/flatline"
+shot = "s23_reaper"
+at = 1.45
+seconds = 0.55
+gain = -8
+fade_out = 0.05
+
+[[sounds]]
+file = "synth/skip"
+shot = "s24_grave"
+at = -0.28
+gain = -2
+
+[[sounds]]
+file = "fsd/380153" # heavy rain
+shot = "s24_grave"
+seconds = 6.6
+gain = -7
+fade_in = 0.15
+fade_out = 0.15
+
+[[sounds]]
+file = "fsd/399326" # thunder roll
+shot = "s24_grave"
+at = 0.3
+start = 6.0
+seconds = 5.5
+gain = -4
+fade_in = 0.3
+fade_out = 1.5
+
+[[sounds]]
+file = "synth/waltz?bpm=84&box=1"
+shot = "s24_grave"
+at = 0.8
+seconds = 6.0
+gain = -7
+reverb = 0.7
+fade_out = 0.4
