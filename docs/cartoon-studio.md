@@ -46,7 +46,7 @@ Copy an existing file in `stories/` and change it.
 
 - `[cast]` holds descriptions you insert into prompts as `{name}`. Repeating the exact same words keeps a character recognizable.
 - `[[keyframes]]` are the pictures. `refs` names earlier keyframes as visual references. Use `ref_scale = 0.75` or more to keep the composition, for example for before-and-after pairs.
-- `[[shots]]` are the cuts. Give a shot a `motion` prompt for generated video, `poses` for cheap pose-to-pose animation, or neither for a camera move. `skip = true` enters with the fast-forward flash.
+- `[[shots]]` are the cuts. Give a shot a `motion` prompt for generated video, `poses` for cheap pose-to-pose animation, or neither for a camera move. `loop = true` plays a short clip back and forth, for repeated actions such as hammering a button. `skip = true` enters with the fast-forward flash.
 - `[[sounds]]` are placed relative to a `shot`. `fsd/<id>` is a Freesound ID from the FSD50K dev set, `synth/<name>` a generated effect.
 
 TikTok's Creator Rewards Program only counts videos of at least one minute, so the bundled stories stay just above that. TikTok also requires a label on AI-generated content that looks realistic and asks for original work; do not copy another creator's characters, jokes or music.

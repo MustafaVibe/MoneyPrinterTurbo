@@ -27,6 +27,7 @@ DTYPE = torch.bfloat16
 MODEL_FPS = 24
 SIGMAS = (1.0, 0.757, 0.522)  # DMD schedule the model was distilled on
 MAX_TOKENS = 512
+LOOP_FRAMES = 21
 MOTION_STYLE = (
     "2D hand-drawn cartoon animation, ink outlines and watercolor, consistent character, "
     "static camera."
@@ -35,6 +36,8 @@ MOTION_STYLE = (
 
 def frame_count(shot: Shot) -> int:
     """Smallest 4n+1 frame count that covers the shot after its trim."""
+    if shot.loop:
+        return LOOP_FRAMES
     needed = (shot.start + shot.seconds * shot.speed) * MODEL_FPS
     return max(17, 4 * int(np.ceil((needed - 1) / 4)) + 1)
 

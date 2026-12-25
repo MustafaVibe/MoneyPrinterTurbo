@@ -19,6 +19,7 @@ PICTURE_TOP = 372  # leaves room for the hook above and TikTok's caption below
 HOOK_CENTER = 262
 FLASH = 0.22  # seconds the white flash of a skip needs to fade
 GLYPH = 0.5  # seconds the fast-forward glyph stays visible
+LOOP_START = 4  # frames until the colour match has settled
 SMEAR = 0.13  # seconds of horizontal smear before a skip
 
 
@@ -139,6 +140,10 @@ class ShotSource:
         if not self.is_clip:
             return self.frames[int(clock * self.shot.pose_fps) % len(self.frames)]
         index = int((self.shot.start + clock * self.shot.speed) * 24)
+        if self.shot.loop:
+            # Bounce between the end and the first graded frame, not the still.
+            span = len(self.frames) - 1 - LOOP_START
+            index = LOOP_START + span - abs(index % (2 * span) - span)
         index = min(index, len(self.frames) - 1)
         if self.shot.reverse:
             used = min(

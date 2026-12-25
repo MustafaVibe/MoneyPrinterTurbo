@@ -35,8 +35,8 @@ prompt = "The same man at the same desk with the same metal box. All paper tower
 [[keyframes]]
 id = "dentist"
 refs = ["desk"]
-seed = 33
-prompt = "The same man with the thick ginger moustache, the ginger hair tuft and round glasses lies terrified in a dentist chair, mouth wide open, eyes bulging, sweat drops. A sinister dentist with a white mask and rubber gloves holds a huge screaming drill right in front of his face. The man clutches {box} on his belly. Green tiled wall."
+seed = 35
+prompt = "The same man with the thick ginger moustache, the ginger hair tuft and round glasses lies terrified in a dentist chair, mouth wide open, eyes bulging, sweat drops. A sinister dentist with a white mask and rubber gloves pokes a long thin dental drill deep into his wide open mouth. The man clutches {box} on his belly. Green tiled wall."
 
 [[keyframes]]
 id = "sofa"
@@ -89,25 +89,11 @@ seed = 67
 prompt = "Side view. On the right the same man with the ginger moustache leans over a grey table, tense obsessed face, mouth open. On the left on the table stands {box}. His arm reaches over the box and his index finger points straight down and pushes on top of the red ball button from above. Empty room, a bright window light shape on the wall."
 
 [[keyframes]]
-id = "press_day_up"
-refs = ["press_day"]
-ref_scale = 0.75
-seed = 161
-prompt = "Exactly the same picture, same man, same room, same table, same metal box. Only the pressing arm changes: his hand is lifted high above the red button, index finger pointing down, his mouth is open."
-
-[[keyframes]]
 id = "press_grey"
 refs = ["press_day"]
 ref_scale = 0.75
 seed = 62
 prompt = "Same composition and same pose, same table, same metal box with red button. Now it is night, dark blue room with moonlight. The man is ten years older: grey hair tuft, bushy grey moustache, stubble, dark bags under the eyes."
-
-[[keyframes]]
-id = "press_grey_up"
-refs = ["press_grey"]
-ref_scale = 0.75
-seed = 162
-prompt = "Exactly the same picture, same man, same room, same table, same metal box. Only the pressing arm changes: his hand is lifted high above the red button, index finger pointing down, his mouth is open."
 
 [[keyframes]]
 id = "press_white"
@@ -117,25 +103,11 @@ seed = 63
 prompt = "Same composition and same pose, same table, same metal box with red button. The man is thirty years older: bald, long white beard hanging down on the table, wrinkled skin, thinner, hunched back, his mustard-yellow cardigan is torn. Dust and a few cobwebs."
 
 [[keyframes]]
-id = "press_white_up"
-refs = ["press_white"]
-ref_scale = 0.75
-seed = 163
-prompt = "Exactly the same picture, same man, same room, same table, same metal box. Only the pressing arm changes: his hand is lifted high above the red button, index finger pointing down, his mouth is open."
-
-[[keyframes]]
 id = "press_ancient"
 refs = ["press_white"]
 ref_scale = 0.75
 seed = 64
 prompt = "Same composition and same pose, same table, same metal box with red button. Now it is night, dark blue room. The man is extremely old, skeletal thin, sunken cheeks, very long white beard down to the floor, crooked bony arm, the whole room and his back covered with thick cobwebs and dust."
-
-[[keyframes]]
-id = "press_ancient_up"
-refs = ["press_ancient"]
-ref_scale = 0.75
-seed = 164
-prompt = "Exactly the same picture, same man, same room, same table, same metal box. Only the pressing arm changes: his hand is lifted high above the red button, index finger pointing down, his mouth is open."
 
 [[keyframes]]
 id = "clock"
@@ -285,8 +257,9 @@ motion = "The lonely man looks at the football, a tear runs down his cheek, he s
 [[shots]]
 id = "s13_day"
 keyframe = "press_day"
-poses = ["press_day_up", "press_day"]
-pose_fps = 7
+motion = "The man hammers the red button from above again and again with his index finger, his hand bounces up and down fast, the button jumps on its spring, his moustache shakes."
+loop = true
+speed = 1.5
 seconds = 1.8
 skip = true
 daylight = 1.1
@@ -295,8 +268,9 @@ shake = 0.3
 [[shots]]
 id = "s14_grey"
 keyframe = "press_grey"
-poses = ["press_grey_up", "press_grey"]
-pose_fps = 9
+motion = "The tired man hammers the red button from above again and again with his index finger, his hand bounces up and down fast, the button jumps on its spring."
+loop = true
+speed = 1.8
 seconds = 1.5
 shake = 0.4
 
@@ -310,8 +284,9 @@ shake = 0.6
 [[shots]]
 id = "s16_white"
 keyframe = "press_white"
-poses = ["press_white_up", "press_white"]
-pose_fps = 11
+motion = "The old man hammers the red button from above again and again with his index finger, his hand bounces up and down fast, the button jumps on its spring, his long white beard swings."
+loop = true
+speed = 2.1
 seconds = 1.5
 daylight = 2.0
 shake = 0.5
@@ -327,8 +302,9 @@ overlay = "dust"
 [[shots]]
 id = "s18_ancient"
 keyframe = "press_ancient"
-poses = ["press_ancient_up", "press_ancient"]
-pose_fps = 13
+motion = "The ancient skinny man hammers the red button from above again and again with his index finger, his hand bounces up and down fast, the button jumps on its spring, trembling, dust falls from the cobwebs."
+loop = true
+speed = 2.4
 seconds = 1.9
 zoom = [1.0, 1.12]
 focus = [0.4, 0.45]

@@ -36,6 +36,7 @@ class Shot:
     clip: str = ""  # reuse the generated clip of another shot
     seed: int = 1
     reverse: bool = False
+    loop: bool = False  # play a short clip back and forth for repeated actions
     start: float = 0.0  # seconds to skip at the head of the generated clip
     speed: float = 0.67  # 24 fps footage played at 16 fps reads as hand-drawn
     poses: tuple[str, ...] = ()  # keyframes to cycle through instead of a clip
