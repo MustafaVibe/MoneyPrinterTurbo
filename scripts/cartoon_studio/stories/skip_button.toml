@@ -85,7 +85,7 @@ prompt = "The same man with greying hair sits all alone in an armchair in a dim 
 [[keyframes]]
 id = "press_day"
 refs = ["desk"]
-seed = 61
+seed = 67
 prompt = "Side view. On the right the same man with the ginger moustache leans over a grey table, tense obsessed face, mouth open. On the left on the table stands {box}. His arm reaches over the box and his index finger points straight down and pushes on top of the red ball button from above. Empty room, a bright window light shape on the wall."
 
 [[keyframes]]
