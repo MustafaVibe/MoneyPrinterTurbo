@@ -12,24 +12,17 @@ son = "a young man with a ginger tuft of hair, big round pink nose, round wire g
 box = "a small dark-grey riveted metal box with one shiny domed red push button on top and two white arrow chevrons >> painted on its front"
 
 # --- hook -------------------------------------------------------------------
-# The model cannot draw the fast-forward sign reliably: retouch press_box.png by
-# hand (two white triangles on the front), then render the rest.
-[[keyframes]]
-id = "press_box"
-seed = 11
-prompt = "Extreme close-up of {box}. A pudgy human hand with a mustard-yellow knitted sleeve cuff comes from above, the tip of the index finger almost touches the plain red dome."
-
-[[keyframes]]
-id = "press"
-refs = ["press_box"]
-ref_scale = 1.0
-seed = 12
-prompt = "Exactly the same picture: same hand, same mustard-yellow knitted cuff, same red button, same dark metal box with the two white triangles on the front. The white paper background is completely painted over: the box now stands on a dark worn wooden desk in front of a dark grey-green wall with a soft diagonal light beam, painted edge to edge."
-
 [[keyframes]]
 id = "desk"
 seed = 21
 prompt = "Medium view of {otto}, sitting miserable and exhausted behind a grey office desk between two huge leaning towers of paper, chin resting on one hand. In front of him on the desk stands {box}. A round clock hangs on the bare wall."
+
+[[keyframes]]
+id = "press"
+refs = ["desk"]
+ref_scale = 0.75
+seed = 12
+prompt = "Extreme close-up of the dark riveted metal box from the picture, filling the frame, with the same big shiny red ball button on a short metal spring and the same white >> sign on its front. The pudgy hand of the man with the mustard-yellow knitted sleeve cuff comes from above, the tip of his index finger rests on top of the red ball. Grey desk, dark grey-green wall behind."
 
 [[keyframes]]
 id = "desk_after"
@@ -42,8 +35,8 @@ prompt = "The same man at the same desk with the same metal box. All paper tower
 [[keyframes]]
 id = "dentist"
 refs = ["desk"]
-seed = 31
-prompt = "The same man lies terrified in a dentist chair, mouth wide open, eyes bulging, sweat drops. A sinister dentist with a white mask and rubber gloves holds a huge screaming drill right in front of his face. The man clutches {box} on his belly. Green tiled wall."
+seed = 33
+prompt = "The same man with the thick ginger moustache, the ginger hair tuft and round glasses lies terrified in a dentist chair, mouth wide open, eyes bulging, sweat drops. A sinister dentist with a white mask and rubber gloves holds a huge screaming drill right in front of his face. The man clutches {box} on his belly. Green tiled wall."
 
 [[keyframes]]
 id = "sofa"
@@ -185,7 +178,7 @@ id = "reaper"
 refs = ["press"]
 ref_scale = 0.75
 seed = 82
-prompt = "Extreme close-up of the same dark metal box with the red button on a white hospital blanket. The bony skeleton hand of the Grim Reaper with a wide black sleeve comes from above, the tip of the bone finger almost touches the red dome."
+prompt = "Same close-up view of the same dark metal box with the same red ball button on a spring and the same white >> sign, now standing on a white hospital blanket in front of pale green tiles. Instead of the human hand, the bony white skeleton hand of the Grim Reaper with a wide black sleeve comes from above, the tip of the bone finger rests on top of the red ball."
 
 [[keyframes]]
 id = "grave"
